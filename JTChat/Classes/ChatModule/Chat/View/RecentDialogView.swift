@@ -24,12 +24,12 @@ class RecentDialogView: UIScrollView {
         self.contentSize = CGSize(width: kScreenWidth*2, height: frame.height)
         self.isScrollEnabled = false
         addSubview(personalListView)
-//        personalListView.snp_makeConstraints { (make) in
+//        personalListView.snp.makeConstraints { (make) in
 //            make.left.top.bottom.equalTo(self)
 //            make.width.equalTo(kScreenWidth)
 //        }
         addSubview(groupListView)
-//        groupListView.snp_makeConstraints { (make) in
+//        groupListView.snp.makeConstraints { (make) in
 //            make.right.top.bottom.equalTo(self)
 //            make.width.equalTo(kScreenWidth)
 //        }

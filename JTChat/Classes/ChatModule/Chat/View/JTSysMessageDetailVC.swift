@@ -20,7 +20,7 @@ class JTSysMessageDetailVC: BaseViewController, WKNavigationDelegate {
         self.webView = WKWebView.init(frame: CGRect.zero, configuration: config)
         self.webView?.navigationDelegate = self
         self.view.addSubview(self.webView!)
-        self.webView?.snp_makeConstraints({ (make) in
+        self.webView?.snp.makeConstraints({ (make) in
             make.edges.equalTo(self.view)
         })
         self.webView?.load(URLRequest(url: URL(string: url)!))

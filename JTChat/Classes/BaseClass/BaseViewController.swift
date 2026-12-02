@@ -84,6 +84,13 @@ open class BaseViewController: UIViewController , UINavigationControllerDelegate
         }
         
         UIBarButtonItem.appearance().setBackButtonTitlePositionAdjustment(UIOffset(horizontal: 5, vertical: 0),for: UIBarMetrics.default)
+        
+        if #available(iOS 26.0, *) {
+            navigationItem.rightBarButtonItem?.hidesSharedBackground = true
+            navigationItem.leftBarButtonItem?.hidesSharedBackground = true
+        }
+        
+        UIBarButtonItem.appearance().setBackButtonTitlePositionAdjustment(UIOffset(horizontal: 5, vertical: 0),for: UIBarMetrics.default)
     }
     
     

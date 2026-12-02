@@ -63,36 +63,36 @@ class EmojiInputView: UIInputView {
 //            collection?.automaticallyAdjustsScrollViewInsets = false
         }
         self.addSubview(collection!)
-        collection?.snp_makeConstraints({ (make) in
+        collection?.snp.makeConstraints({ (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         })
         
         let msBgv = UIView()
         msBgv.backgroundColor = kIsFlagShip ? UIColor.clear : HEX_COLOR(hexStr: "#F5F5F5")
         self.addSubview(msBgv)
-        msBgv.snp_makeConstraints { (make) in
+        msBgv.snp.makeConstraints { (make) in
             make.right.bottom.equalTo(self)
             make.size.equalTo(CGSize(width: width*5+16, height: width+45))
         }
         
         self.addSubview(self.maskV)
-        maskV.snp_makeConstraints { (make) in
-            make.bottom.equalTo(msBgv.snp_top)
+        maskV.snp.makeConstraints { (make) in
+            make.bottom.equalTo(msBgv.snp.top)
             make.left.right.equalTo(msBgv)
             make.height.equalTo(width)
         }
         
         self.addSubview(self.sendBtn)
-        self.sendBtn.snp_makeConstraints { (make) in
-            make.top.equalTo(msBgv.snp_top)
+        self.sendBtn.snp.makeConstraints { (make) in
+            make.top.equalTo(msBgv.snp.top)
             make.right.equalTo(self).offset(-14)
             make.size.equalTo(CGSize(width: width*2, height: 40))
         }
         
         self.addSubview(self.deletBtn)
-        self.deletBtn.snp_makeConstraints { (make) in
-            make.top.equalTo(msBgv.snp_top)
-            make.right.equalTo(self.sendBtn.snp_left).offset(-10)
+        self.deletBtn.snp.makeConstraints { (make) in
+            make.top.equalTo(msBgv.snp.top)
+            make.right.equalTo(self.sendBtn.snp.left).offset(-10)
             make.size.equalTo(self.sendBtn)
         }
         
@@ -179,7 +179,7 @@ class EmojiItem: BaseCollectionCell {
         super.init(frame: frame)
         backgroundColor = UIColor.clear
         contentView.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }

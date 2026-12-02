@@ -92,7 +92,7 @@ class GroupMemItem: BaseCollectionCell {
         
         super.init(frame: frame)
         contentView.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }

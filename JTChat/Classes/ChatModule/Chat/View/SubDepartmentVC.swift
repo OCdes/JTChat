@@ -28,7 +28,7 @@ class SubDepartmentVC: BaseViewController {
     
     func initView()  {
         view.addSubview(tableView)
-        tableView.snp_makeConstraints { (make) in
+        tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }

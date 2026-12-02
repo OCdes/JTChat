@@ -31,16 +31,16 @@ open class ContactersTableView: BaseTableView {
         let hv = UIView.init(frame: CGRect(x: 0, y: 0, width: kScreenWidth, height: 128))
         hv.backgroundColor = kIsFlagShip ? HEX_GOLDBLACK : HEX_FFF
         hv.addSubview(self.searchTf)
-        self.searchTf.snp_makeConstraints { (make) in
+        self.searchTf.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 10, left: 10, bottom: 84, right: 10))
         }
         
         let separatorLine = LineView.init(frame: CGRect.zero)
         separatorLine.isHidden = kIsFlagShip ? true : false
         hv.addSubview(separatorLine)
-        separatorLine.snp_makeConstraints { (make) in
+        separatorLine.snp.makeConstraints { (make) in
             make.left.right.equalTo(hv)
-            make.top.equalTo(self.searchTf.snp_bottom).offset(10)
+            make.top.equalTo(self.searchTf.snp.bottom).offset(10)
             make.height.equalTo(10)
         }
         
@@ -48,8 +48,8 @@ open class ContactersTableView: BaseTableView {
         btn.addTarget(self, action: #selector(goToApplyList), for: .touchUpInside)
         btn.backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         hv.addSubview(btn)
-        btn.snp_makeConstraints { (make) in
-            make.top.equalTo(separatorLine.snp_bottom)
+        btn.snp.makeConstraints { (make) in
+            make.top.equalTo(separatorLine.snp.bottom)
             make.left.right.equalTo(hv)
             make.bottom.equalTo(hv)
         }
@@ -57,22 +57,22 @@ open class ContactersTableView: BaseTableView {
         let imgv = UIImageView()
         imgv.image = JTBundleTool.getBundleImg(with: "newFriendsApply")
         hv.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.left.equalTo(hv).offset(11.5)
-            make.top.equalTo(separatorLine.snp_bottom).offset(13)
+            make.top.equalTo(separatorLine.snp.bottom).offset(13)
             make.size.equalTo(CGSize(width: 38, height: 38))
         }
         let titleLa = UILabel()
         titleLa.textColor = HEX_333
         titleLa.text = "新的朋友"
         hv.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
-            make.left.equalTo(imgv.snp_right).offset(20)
+        titleLa.snp.makeConstraints { (make) in
+            make.left.equalTo(imgv.snp.right).offset(20)
             make.centerY.equalTo(imgv)
             make.right.equalTo(hv).offset(-42)
         }
         hv.addSubview(self.redDot)
-        self.redDot.snp_makeConstraints { (make) in
+        self.redDot.snp.makeConstraints { (make) in
             make.right.equalTo(hv).offset(-10)
             make.centerY.equalTo(titleLa)
             make.height.equalTo(16)
@@ -106,12 +106,7 @@ open class ContactersTableView: BaseTableView {
         if #available(iOS 11.0, *) {
             contentInsetAdjustmentBehavior = UIScrollView.ContentInsetAdjustmentBehavior.never
         } else {
-            // Fallback on earlier versions
-            if #available(iOS 13.0, *) {
-                automaticallyAdjustsScrollIndicatorInsets = true
-            } else {
-                // Fallback on earlier versions
-            }
+            automaticallyAdjustsScrollIndicatorInsets = true
         }
         self.tableHeaderView = self.headerV
         let _ = viewModel?.subject.subscribe(onNext: { [weak self](a) in
@@ -285,23 +280,23 @@ class ContactersTableCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(11.5)
             make.top.equalTo(contentView).offset(13)
             make.bottom.equalTo(contentView).offset(-13)
-            make.width.equalTo(portraitV.snp_height)
+            make.width.equalTo(portraitV.snp.height)
         }
         
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(20)
+        titleLa.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(20)
             make.centerY.equalTo(portraitV)
             make.right.equalTo(contentView).offset(-12)
         }
         
         let line = LineView.init(frame: CGRect.zero)
         contentView.addSubview(line)
-        line.snp_makeConstraints { (make) in
+        line.snp.makeConstraints { (make) in
             make.left.right.equalTo(titleLa)
             make.bottom.equalTo(contentView)
             make.height.equalTo(0.5)

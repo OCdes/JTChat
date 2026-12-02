@@ -18,7 +18,7 @@ class GroupManagerVC: BaseViewController {
         super.viewDidLoad()
         viewModel.navigationVC = self.navigationController
         view.addSubview(tableView)
-        tableView.snp_makeConstraints { (make) in
+        tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         // Do any additional setup after loading the view.

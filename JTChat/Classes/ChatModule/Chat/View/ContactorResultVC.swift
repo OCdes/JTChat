@@ -59,9 +59,9 @@ class ContactorResultVC: BaseViewController {
     }
     
     override func setNav() {
-//        super.setNav()
         self.navigationItem.hidesBackButton = true
         self.navigationItem.rightBarButtonItem = UIBarButtonItem.init(customView: self.cancleBtn)
+        super.setNav()
     }
 
     @objc func cancleBtnClicked() {
@@ -70,7 +70,7 @@ class ContactorResultVC: BaseViewController {
     
     func initView() {
         view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { (make) in
+        self.tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }

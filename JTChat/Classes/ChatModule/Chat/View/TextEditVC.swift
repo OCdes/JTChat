@@ -42,7 +42,7 @@ class TextEditVC: BaseViewController {
         // Do any additional setup after loading the view.
         
         view.addSubview(textf)
-        textf.snp_makeConstraints { (make) in
+        textf.snp.makeConstraints { (make) in
             make.left.equalTo(view).offset(12)
             make.top.equalTo(view).offset(100)
             make.right.equalTo(view).offset(-12)

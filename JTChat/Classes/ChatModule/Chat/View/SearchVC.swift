@@ -37,7 +37,7 @@ class SearchVC: BaseViewController {
         let hv = UIView.init(frame: CGRect(x: 0, y: 0, width: kScreenWidth, height: 64))
         hv.backgroundColor = kIsFlagShip ? HEX_GOLDBLACK : HEX_FFF
         hv.addSubview(self.searchTf)
-        self.searchTf.snp_makeConstraints { (make) in
+        self.searchTf.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 10, left: 10, bottom: 10, right: 10))
         }
         tv.tableHeaderView = hv
@@ -48,7 +48,7 @@ class SearchVC: BaseViewController {
         self.title = "添加"
         self.searchTf.becomeFirstResponder()
         view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { make in
+        self.tableView.snp.makeConstraints { make in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         // Do any additional setup after loading the view.

@@ -34,20 +34,20 @@ class GroupChatSelectVC: BaseViewController {
         btn.backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_COLOR(hexStr: "#f2f2f2")
         btn.addTarget(self, action: #selector(dismissClicked), for: .touchUpInside)
         view.addSubview(btn)
-        btn.snp_makeConstraints { (make) in
+        btn.snp.makeConstraints { (make) in
             make.top.right.left.equalTo(view)
             make.height.equalTo(44)
         }
         
         view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { (make) in
+        self.tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 44, left: 0, bottom: 0, right: 0))
         }
         
         view.addSubview(seleView)
-        self.seleView.snp_makeConstraints { (make) in
+        self.seleView.snp.makeConstraints { (make) in
             make.left.bottom.right.equalTo(view)
-            make.top.equalTo(self.tableView.snp_bottom)
+            make.top.equalTo(self.tableView.snp.bottom)
         }
     }
     
@@ -58,7 +58,7 @@ class GroupChatSelectVC: BaseViewController {
     func bindModel() {
         self.viewModel.refreshData()
         _ = self.tableView.selectSubject.subscribe(onNext: { [weak self](a) in
-            self!.tableView.snp_updateConstraints { (make) in
+            self!.tableView.snp.updateConstraints { (make) in
                 make.bottom.equalTo(self!.view).offset(((kiPhoneXOrXS||kDynamicIsland) ? -84 : -50))
             }
             self!.seleView.dataArr = self!.viewModel.seleDataArr

@@ -321,22 +321,22 @@ class ContactorInfoCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
+        titleLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(12.5)
             make.top.bottom.equalTo(contentView)
             make.width.equalTo(70)
         }
         
         contentView.addSubview(contentLa)
-        contentLa.snp_makeConstraints { (make) in
-            make.left.equalTo(titleLa.snp_right).offset(5)
+        contentLa.snp.makeConstraints { (make) in
+            make.left.equalTo(titleLa.snp.right).offset(5)
             make.top.bottom.equalTo(contentView)
             make.right.equalTo(contentView).offset(-15)
         }
         
         let line = LineView.init(frame: CGRect.zero)
         contentView.addSubview(line)
-        line.snp_makeConstraints { make in
+        line.snp.makeConstraints { make in
             make.left.equalTo(contentView).offset(14)
             make.bottom.right.equalTo(contentView)
             make.height.equalTo(0.5)
@@ -367,14 +367,14 @@ class ContactInfoDetailCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(12.5)
             make.centerY.equalTo(contentView)
             make.size.equalTo(CGSize(width: 60, height: 60))
         }
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(15)
+        nameLa.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(15)
             make.top.bottom.equalTo(contentView)
             make.right.equalTo(contentView).offset(-15)
         }
@@ -396,7 +396,7 @@ class ContactInfoAlisaCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(alisaLa)
-        alisaLa.snp_makeConstraints { (make) in
+        alisaLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(12.5)
             make.top.bottom.equalTo(contentView)
             make.right.equalTo(contentView).offset(-15)

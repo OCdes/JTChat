@@ -8,7 +8,7 @@
 
 import UIKit
 
-class ChatDateManager: NSObject {
+open class ChatDateManager: NSObject {
     static let manager = ChatDateManager()
     var zeroTimestamp: TimeInterval = 0
     override init() {
@@ -22,7 +22,12 @@ class ChatDateManager: NSObject {
         zeroTimestamp = date?.timeIntervalSince1970 ?? 0
     }
     
-    func dealDate(byTimestamp: TimeInterval)->String {
+    @objc open class func shareManager()->ChatDateManager {
+        return manager
+    }
+
+    
+    @objc open func dealDate(byTimestamp: TimeInterval)->String {
         let substamp = zeroTimestamp - byTimestamp
         let dayStamp: TimeInterval = 24*60*60
         let date = Date.init(timeIntervalSince1970: byTimestamp)
@@ -45,7 +50,7 @@ class ChatDateManager: NSObject {
         return formate.string(from: date)
     }
     
-    func dealDate(byTimeStr: String)->String {
+    @objc open func dealDate(byTimeStr: String)->String {
         let oFormat = DateFormatter()
         oFormat.dateFormat = "yyyy-MM-dd HH:mm:ss"
         let odate = oFormat.date(from: byTimeStr)

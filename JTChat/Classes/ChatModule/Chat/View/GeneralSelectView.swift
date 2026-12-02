@@ -54,15 +54,15 @@ class GeneralSelectView: UIView {
         super.init(frame: frame)
         backgroundColor = HEX_COLOR(hexStr: "#e1e1e1")
         addSubview(sureBtn)
-        sureBtn.snp_makeConstraints { (make) in
+        sureBtn.snp.makeConstraints { (make) in
             make.top.right.equalTo(self)
             make.size.equalTo(CGSize(width: 110, height: 50))
         }
         
         addSubview(collectionView)
-        collectionView.snp_makeConstraints { (make) in
+        collectionView.snp.makeConstraints { (make) in
             make.left.top.equalTo(self)
-            make.right.equalTo(sureBtn.snp_left).offset(-10)
+            make.right.equalTo(sureBtn.snp.left).offset(-10)
             make.height.equalTo(50)
         }
     }
@@ -122,11 +122,11 @@ class GeneralSelectItem: UICollectionViewCell {
         super.init(frame: frame)
         backgroundColor = HEX_COLOR(hexStr: "#e1e1e1")
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
+        titleLa.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }

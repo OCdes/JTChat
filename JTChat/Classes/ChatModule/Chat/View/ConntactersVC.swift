@@ -47,7 +47,7 @@ open class ConntactersVC: BaseViewController  {
     }
     
     override func setNav() {
-        super.setNav()
+        
         let btn = UIButton.init(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
         btn.setImage(JTBundleTool.getBundleImg(with:"addFriend"), for: .normal)
         let _ = btn.rx.controlEvent(.touchUpInside).subscribe(onNext: { [weak self](a) in
@@ -120,12 +120,12 @@ open class ConntactersVC: BaseViewController  {
         })
         let btnItem = UIBarButtonItem.init(customView: btn)
         navigationItem.setRightBarButton(btnItem, animated: true)
-        
+        super.setNav()
     }
     
     func initView() {
         view.addSubview(tableView)
-        tableView.snp_makeConstraints { (make) in
+        tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0))
         }
     }

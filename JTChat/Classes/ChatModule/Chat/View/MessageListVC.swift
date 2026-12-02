@@ -49,7 +49,6 @@ open class MessageListVC: BaseViewController {
     }
     
     override func setNav() {
-        super.setNav()
         let addBtn = UIButton.init(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
         addBtn.setImage(JTBundleTool.getBundleImg(with:"addCircle"), for: .normal)
         let _ = addBtn.rx.controlEvent(.touchUpInside).subscribe(onNext: { [weak self](a) in
@@ -138,6 +137,7 @@ open class MessageListVC: BaseViewController {
         
         let addItem = UIBarButtonItem.init(customView: addBtn)
         navigationItem.setRightBarButton(addItem, animated: true)
+        super.setNav()
     }
     
     func initView() {
@@ -168,8 +168,10 @@ open class MessageListVC: BaseViewController {
         let line = LineView.init(frame: CGRect(x: kScreenWidth/2-1, y: 15, width: 1, height: 15))
         view.addSubview(line)
         view.addSubview(scrollView)
-        scrollView.snp_makeConstraints { (make) in
-            make.edges.equalTo(UIEdgeInsets(top: btn.frame.maxY, left: 0, bottom: 0, right: 0))
+        scrollView.snp.makeConstraints { (make) in
+            make.top.equalTo(btn.snp.bottom)
+            make.leading.trailing.equalToSuperview()
+            make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom)
         }
     }
     

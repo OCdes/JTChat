@@ -13,6 +13,9 @@ import IQKeyboardManagerSwift
 class ChatVC: BaseViewController,InputToolViewDelegate {
     
     var viewModel: ChatViewModel = ChatViewModel()
+    
+    var footerBottomConstraint:Constraint!
+    
     lazy var bgImgv: UIImageView = {
         let bgv = UIImageView.init(frame: self.view.bounds)
         bgv.contentMode = .scaleAspectFill
@@ -96,17 +99,16 @@ class ChatVC: BaseViewController,InputToolViewDelegate {
         view.backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_COLOR(hexStr: "#EBEBEB");
         view.addSubview(bgImgv)
         view.addSubview(toolView)
-        toolView.snp.makeConstraints { make in
-            make.left.right.equalTo(self.view)
-            make.height.greaterThanOrEqualTo(62)
-            make.bottom.equalTo(view)
-        }
         view.addSubview(tableView)
         tableView.snp.makeConstraints { make in
-            make.top.left.right.equalTo(view)
+            make.top.leading.trailing.equalTo(view)
             make.bottom.equalTo(toolView.snp.top)
         }
-        
+        toolView.snp.makeConstraints { make in
+            make.left.right.equalToSuperview()
+            make.height.greaterThanOrEqualTo(62)
+            footerBottomConstraint = make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom).constraint
+        }
     }
 
     func bindModel() {
@@ -135,21 +137,17 @@ class ChatVC: BaseViewController,InputToolViewDelegate {
     }
 
     func keyboardChangeFrame(inY: CGFloat) {
+        footerBottomConstraint.update(offset: -inY)
         UIView.animate(withDuration: 0.3) {
-            self.toolView.snp.updateConstraints { make in
-                make.bottom.equalTo(self.view).offset(-inY)
-            }
+            self.view.layoutIfNeeded()
         }
-        self.tableView.reloadData()
     }
 
     func keyboardHideFrame(inY: CGFloat) {
+        footerBottomConstraint.update(offset: 0)
         UIView.animate(withDuration: 0.3) {
-            self.toolView.snp.updateConstraints { make in
-                make.bottom.equalTo(self.view)
-            }
+            self.view.layoutIfNeeded()
         }
-        self.tableView.reloadData()
     }
     
     func needAtSomeOne(atRange: NSRange) {

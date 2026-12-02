@@ -29,7 +29,7 @@ class FunctionInputView: UIInputView {
         backgroundColor = kIsFlagShip ? HEX_COLOR(hexStr: "#262a32") : HEX_COLOR(hexStr: "#F5F5F5")
         collectionView.backgroundColor = kIsFlagShip ? HEX_COLOR(hexStr: "#262a32") : HEX_COLOR(hexStr: "#F5F5F5")
         addSubview(collectionView)
-        collectionView.snp_makeConstraints { (make) in
+        collectionView.snp.makeConstraints { (make) in
             make.left.top.right.equalTo(self)
             make.bottom.equalTo(self)
         }
@@ -106,15 +106,15 @@ private class FunctionCollectionCell: BaseCollectionCell {
     override init(frame: CGRect) {
         super.init(frame: frame)
         contentView.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.top.left.right.equalTo(contentView)
-            make.height.equalTo(imgv.snp_width)
+            make.height.equalTo(imgv.snp.width)
         }
         
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
+        nameLa.snp.makeConstraints { (make) in
             make.left.bottom.right.equalTo(contentView)
-            make.top.equalTo(imgv.snp_bottom)
+            make.top.equalTo(imgv.snp.bottom)
         }
     }
     

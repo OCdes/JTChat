@@ -55,22 +55,22 @@ class FriendAddAlertView: UIView {
         titleLa.textAlignment = .center
         titleLa.text = "您将添加以下好友"
         addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
+        titleLa.snp.makeConstraints { (make) in
             make.left.top.right.equalTo(self)
             make.height.equalTo(44)
         }
         
         addSubview(portraitv)
-        portraitv.snp_makeConstraints { (make) in
+        portraitv.snp.makeConstraints { (make) in
             make.centerY.equalTo(self).offset(-40)
             make.left.equalTo(self).offset(20)
             make.size.equalTo(CGSize(width: 50, height: 50))
         }
         
         addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
+        nameLa.snp.makeConstraints { (make) in
             make.centerY.equalTo(portraitv)
-            make.left.equalTo(portraitv.snp_right).offset(10)
+            make.left.equalTo(portraitv.snp.right).offset(10)
             make.right.equalTo(self).offset(-20)
             make.height.equalTo(30)
         }
@@ -80,18 +80,18 @@ class FriendAddAlertView: UIView {
         noteLa.textColor = HEX_999
         noteLa.font = UIFont.systemFont(ofSize: 14)
         addSubview(noteLa)
-        noteLa.snp_makeConstraints { (make) in
+        noteLa.snp.makeConstraints { (make) in
             make.left.equalTo(self).offset(20)
-            make.top.equalTo(portraitv.snp_bottom).offset(7)
+            make.top.equalTo(portraitv.snp.bottom).offset(7)
             make.right.equalTo(self).offset(-20)
             make.height.equalTo(25)
         }
         
         addSubview(remarkTv)
-        remarkTv.snp_makeConstraints { (make) in
+        remarkTv.snp.makeConstraints { (make) in
             make.left.equalTo(self).offset(20)
             make.right.equalTo(self).offset(-20)
-            make.top.equalTo(noteLa.snp_bottom)
+            make.top.equalTo(noteLa.snp.bottom)
             make.height.equalTo(35)
         }
         let btnwidth = self.frame.width/2
@@ -101,7 +101,7 @@ class FriendAddAlertView: UIView {
         cancleBtn.titleLabel?.font = UIFont.systemFont(ofSize: 15)
         cancleBtn.addTarget(self, action: #selector(hide), for: .touchUpInside)
         addSubview(cancleBtn)
-        cancleBtn.snp_makeConstraints { (make) in
+        cancleBtn.snp.makeConstraints { (make) in
             make.left.bottom.equalTo(self)
             make.size.equalTo(CGSize(width: btnwidth, height: 45))
         }
@@ -113,7 +113,7 @@ class FriendAddAlertView: UIView {
         sureBtn.titleLabel?.font = UIFont.systemFont(ofSize: 15)
         sureBtn.addTarget(self, action: #selector(sureBtnClicked), for: .touchUpInside)
         addSubview(sureBtn)
-        sureBtn.snp_makeConstraints { (make) in
+        sureBtn.snp.makeConstraints { (make) in
             make.right.bottom.equalTo(self)
             make.size.equalTo(cancleBtn)
         }

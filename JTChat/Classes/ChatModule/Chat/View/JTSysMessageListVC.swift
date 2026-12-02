@@ -19,7 +19,7 @@ class JTSysMessageListVC: BaseViewController {
         viewModel.navigationVC = self.navigationController
         // Do any additional setup after loading the view.
         view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { (make) in
+        self.tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(self.view)
         }
 //        self.tableView.jt_addRefreshHeader {

@@ -313,7 +313,7 @@ class ChatTableLeftCell: BaseTableCell {
             }
             portraitV.kf.setImage(with: URL(string: m.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
             contentLa.attributedText = MessageAttriManager.manager.exchange(content: "\(model.msgContent)")
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.right.equalTo(contentView).offset(-(25.5+kScreenWidth-122-CGFloat(model.estimate_width)))
             
             }
@@ -352,38 +352,38 @@ class ChatTableLeftCell: BaseTableCell {
         contentView.backgroundColor = UIColor.clear
         
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
+        nameLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
             make.top.equalTo(contentView).offset(5)
             make.size.equalTo(CGSize(width: 150, height: 15))
         }
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
-            make.top.equalTo(nameLa.snp_bottom).offset(3)
+            make.top.equalTo(nameLa.snp.bottom).offset(3)
             make.size.equalTo(CGSize(width: 36, height: 36))
         }
         
         let trangle = UIImageView.init()
         trangle.image = JTBundleTool.getBundleImg(with: "leftTrangle")
         contentView.addSubview(trangle)
-        trangle.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(6.5)
+        trangle.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(6.5)
             make.centerY.equalTo(portraitV)
             make.size.equalTo(CGSize(width: 6, height: 15))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.left.equalTo(trangle.snp_right)
+        contentV.snp.makeConstraints { (make) in
+            make.left.equalTo(trangle.snp.right)
             make.top.equalTo(portraitV).offset(-1)
             make.right.equalTo(contentView).offset(-64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(contentLa)
-        contentLa.snp_makeConstraints { (make) in
+        contentLa.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 5, left: 5, bottom: 5, right: 5))
         }
     }
@@ -406,7 +406,7 @@ class LeftImgVCell: BaseTableCell {
             }
             portraitV.kf.setImage(with: URL(string: m.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
             imgv.image = ChatimagManager.manager.GetImageBy(MD5Str: model.msgContent)
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.right.equalTo(contentView).offset(-(58 + kScreenWidth-116-CGFloat(model.estimate_width)))
             }
         }
@@ -443,29 +443,29 @@ class LeftImgVCell: BaseTableCell {
         contentView.backgroundColor = UIColor.clear
         
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
+        nameLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
             make.top.equalTo(contentView).offset(5)
             make.size.equalTo(CGSize(width: 150, height: 15))
         }
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
-            make.top.equalTo(nameLa.snp_bottom).offset(3)
+            make.top.equalTo(nameLa.snp.bottom).offset(3)
             make.size.equalTo(CGSize(width: 36, height: 36))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(12.5)
+        contentV.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(12.5)
             make.top.equalTo(portraitV).offset(1)
             make.right.equalTo(contentView).offset(-64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }
@@ -488,7 +488,7 @@ class LeftVideoCell: BaseTableCell {
             }
             portraitV.kf.setImage(with: URL(string: m.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
             _ = AVFManager().firstFrameOfVideo(filePath: model.msgContent, size: CGSize(width: CGFloat(model.estimate_width)*2, height: CGFloat(model.estimate_height)*2), toImgView: imgv)
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.right.equalTo(contentView).offset(-(58 + kScreenWidth-116-CGFloat(model.estimate_width)))
             }
         }
@@ -530,34 +530,34 @@ class LeftVideoCell: BaseTableCell {
         contentView.backgroundColor = UIColor.clear
         
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
+        nameLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
             make.top.equalTo(contentView).offset(5)
             make.size.equalTo(CGSize(width: 150, height: 15))
         }
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
-            make.top.equalTo(nameLa.snp_bottom).offset(3)
+            make.top.equalTo(nameLa.snp.bottom).offset(3)
             make.size.equalTo(CGSize(width: 36, height: 36))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(12.5)
+        contentV.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(12.5)
             make.top.equalTo(portraitV).offset(1)
             make.right.equalTo(contentView).offset(-64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         
         contentV.addSubview(playImgv)
-        playImgv.snp_makeConstraints { (make) in
+        playImgv.snp.makeConstraints { (make) in
             make.center.equalTo(contentV)
             make.size.equalTo(CGSize(width: 35, height: 35))
         }
@@ -582,7 +582,7 @@ class LeftVoiceCell: BaseTableCell {
             contentLa.text = "\(AVFManager().durationOf(filePath: model.msgContent))\""
             portraitV.kf.setImage(with: URL(string: m.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
             redDot.isHidden = model.voiceIsReaded
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.right.equalTo(contentView).offset(-(kScreenWidth-122-CGFloat(model.estimate_width)+35.5))
             }
             
@@ -639,52 +639,52 @@ class LeftVoiceCell: BaseTableCell {
         contentView.backgroundColor = UIColor.clear
         
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
+        nameLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
             make.top.equalTo(contentView).offset(5)
             make.size.equalTo(CGSize(width: 150, height: 15))
         }
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(9.5)
-            make.top.equalTo(nameLa.snp_bottom).offset(3)
+            make.top.equalTo(nameLa.snp.bottom).offset(3)
             make.size.equalTo(CGSize(width: 36, height: 36))
         }
         
         let trangle = UIImageView.init()
         trangle.image = JTBundleTool.getBundleImg(with: "leftTrangle")
         contentView.addSubview(trangle)
-        trangle.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(6.5)
+        trangle.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(6.5)
             make.centerY.equalTo(portraitV)
             make.size.equalTo(CGSize(width: 6, height: 15))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.left.equalTo(trangle.snp_right)
+        contentV.snp.makeConstraints { (make) in
+            make.left.equalTo(trangle.snp.right)
             make.top.equalTo(portraitV).offset(-1)
             make.right.equalTo(contentView).offset(-64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.centerY.equalTo(contentV)
             make.left.equalTo(contentV).offset(10)
             make.size.equalTo(CGSize(width: 12, height: 17))
         }
         
         contentV.addSubview(contentLa)
-        contentLa.snp_makeConstraints { (make) in
-            make.left.equalTo(imgv.snp_right).offset(6)
+        contentLa.snp.makeConstraints { (make) in
+            make.left.equalTo(imgv.snp.right).offset(6)
             make.centerY.equalTo(imgv)
             make.right.equalTo(contentV).offset(5)
         }
         
         contentV.addSubview(redDot)
-        redDot.snp_makeConstraints { (make) in
+        redDot.snp.makeConstraints { (make) in
             make.right.equalTo(contentV).offset(-8)
             make.centerY.equalTo(contentV)
             make.size.equalTo(CGSize(width: 6, height: 6))
@@ -705,7 +705,7 @@ class ChatTableRightCell: BaseTableCell {
         didSet {
             portraitV.kf.setImage(with: URL(string: JTManager.manager.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
             contentLa.attributedText = MessageAttriManager.manager.exchange(content: "\(model.msgContent)")
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.left.equalTo(contentView).offset(kScreenWidth-122-CGFloat(model.estimate_width)+45.5)
             
             }
@@ -737,7 +737,7 @@ class ChatTableRightCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.right.equalTo(contentView).offset(-9.5)
             make.top.equalTo(contentView).offset(11)
             make.size.equalTo(CGSize(width: 36, height: 36))
@@ -746,22 +746,22 @@ class ChatTableRightCell: BaseTableCell {
         let trangle = UIImageView.init()
         trangle.image = JTBundleTool.getBundleImg(with: "rightTrangle")
         contentView.addSubview(trangle)
-        trangle.snp_makeConstraints { (make) in
-            make.right.equalTo(portraitV.snp_left).offset(-6.5)
+        trangle.snp.makeConstraints { (make) in
+            make.right.equalTo(portraitV.snp.left).offset(-6.5)
             make.centerY.equalTo(portraitV)
             make.size.equalTo(CGSize(width: 6, height: 15))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.right.equalTo(trangle.snp_left)
+        contentV.snp.makeConstraints { (make) in
+            make.right.equalTo(trangle.snp.left)
             make.top.equalTo(portraitV).offset(-1)
             make.left.equalTo(contentView).offset(64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(contentLa)
-        contentLa.snp_makeConstraints { (make) in
+        contentLa.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 5, left: 5, bottom: 5, right: 5))
         }
     }
@@ -781,7 +781,7 @@ class RightImgVCell: BaseTableCell {
         didSet {
             portraitV.kf.setImage(with: URL(string: JTManager.manager.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
             imgv.image = ChatimagManager.manager.GetImageBy(MD5Str: model.msgContent)
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.left.equalTo(contentView).offset(kScreenWidth-116-CGFloat(model.estimate_width)+58)
             }
         }
@@ -811,22 +811,22 @@ class RightImgVCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.right.equalTo(contentView).offset(-9.5)
             make.top.equalTo(contentView).offset(11)
             make.size.equalTo(CGSize(width: 36, height: 36))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.right.equalTo(portraitV.snp_left).offset(-12.5)
+        contentV.snp.makeConstraints { (make) in
+            make.right.equalTo(portraitV.snp.left).offset(-12.5)
             make.top.equalTo(portraitV).offset(1)
             make.left.equalTo(contentView).offset(64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }
@@ -847,7 +847,7 @@ class RightVideoCell: BaseTableCell {
             let size = CGSize(width: CGFloat(model.estimate_width)*2, height: CGFloat(model.estimate_height)*2)
             _ = AVFManager().firstFrameOfVideo(filePath: model.msgContent, size: size, toImgView:imgv)
             
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.left.equalTo(contentView).offset(kScreenWidth-116-CGFloat(model.estimate_width)+58)
             }
         }
@@ -882,27 +882,27 @@ class RightVideoCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.right.equalTo(contentView).offset(-9.5)
             make.top.equalTo(contentView).offset(11)
             make.size.equalTo(CGSize(width: 36, height: 36))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.right.equalTo(portraitV.snp_left).offset(-12.5)
+        contentV.snp.makeConstraints { (make) in
+            make.right.equalTo(portraitV.snp.left).offset(-12.5)
             make.top.equalTo(portraitV).offset(1)
             make.left.equalTo(contentView).offset(64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         
         contentV.addSubview(playImgv)
-        playImgv.snp_makeConstraints { (make) in
+        playImgv.snp.makeConstraints { (make) in
             make.center.equalTo(contentV)
             make.size.equalTo(CGSize(width: 35, height: 35))
         }
@@ -923,7 +923,7 @@ class RightVoiceCell: BaseTableCell {
             //            let m = DBManager.manager.getContactor(phone: model.receiverPhone)
             contentLa.text = "\(AVFManager().durationOf(filePath: model.msgContent))\""
             portraitV.kf.setImage(with: URL(string: JTManager.manager.avatarUrl), placeholder: JTBundleTool.getBundleImg(with:"approvalPortrait"))
-            contentV.snp_updateConstraints { (make) in
+            contentV.snp.updateConstraints { (make) in
                 make.left.equalTo(contentView).offset(kScreenWidth-122-CGFloat(model.estimate_width)+35.5)
             }
         }
@@ -973,7 +973,7 @@ class RightVoiceCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.right.equalTo(contentView).offset(-9.5)
             make.top.equalTo(contentView).offset(11)
             make.size.equalTo(CGSize(width: 36, height: 36))
@@ -982,36 +982,36 @@ class RightVoiceCell: BaseTableCell {
         let trangle = UIImageView.init()
         trangle.image = JTBundleTool.getBundleImg(with: "rightTrangle")
         contentView.addSubview(trangle)
-        trangle.snp_makeConstraints { (make) in
-            make.right.equalTo(portraitV.snp_left).offset(-6.5)
+        trangle.snp.makeConstraints { (make) in
+            make.right.equalTo(portraitV.snp.left).offset(-6.5)
             make.centerY.equalTo(portraitV)
             make.size.equalTo(CGSize(width: 6, height: 15))
         }
         
         contentView.addSubview(contentV)
-        contentV.snp_makeConstraints { (make) in
-            make.right.equalTo(trangle.snp_left)
+        contentV.snp.makeConstraints { (make) in
+            make.right.equalTo(trangle.snp.left)
             make.top.equalTo(portraitV).offset(-1)
             make.left.equalTo(contentView).offset(64)
             make.bottom.equalTo(contentView).offset(-11)
         }
         
         contentV.addSubview(imgv)
-        imgv.snp_makeConstraints { (make) in
+        imgv.snp.makeConstraints { (make) in
             make.centerY.equalTo(contentV)
             make.right.equalTo(contentV).offset(-10)
             make.size.equalTo(CGSize(width: 12, height: 17))
         }
         
         contentV.addSubview(contentLa)
-        contentLa.snp_makeConstraints { (make) in
-            make.right.equalTo(imgv.snp_left).offset(-6)
+        contentLa.snp.makeConstraints { (make) in
+            make.right.equalTo(imgv.snp.left).offset(-6)
             make.centerY.equalTo(imgv)
             make.left.equalTo(contentV).offset(5)
         }
         
         contentV.addSubview(redDot)
-        redDot.snp_makeConstraints { (make) in
+        redDot.snp.makeConstraints { (make) in
             make.left.equalTo(contentV).offset(8)
             make.centerY.equalTo(contentV)
             make.size.equalTo(CGSize(width: 6, height: 6))

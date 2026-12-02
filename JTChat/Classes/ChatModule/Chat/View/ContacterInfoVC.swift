@@ -50,7 +50,7 @@ class ContacterInfoVC: BaseViewController {
     func initView() {
         self.moreBtn.addTarget(self, action: #selector(moreBtnClicked), for: .touchUpInside)
         view.addSubview(tableView)
-        tableView.snp_makeConstraints { (make) in
+        tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }

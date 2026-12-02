@@ -329,7 +329,7 @@ class GroupSigleTextCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
+        titleLa.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
     }
@@ -358,15 +358,15 @@ class GroupEditStyleCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
+        titleLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(14)
             make.top.bottom.equalTo(contentView)
             make.width.equalTo(80)
         }
         
         contentView.addSubview(tf)
-        tf.snp_makeConstraints { (make) in
-            make.left.equalTo(titleLa.snp_right).offset(7)
+        tf.snp.makeConstraints { (make) in
+            make.left.equalTo(titleLa.snp.right).offset(7)
             make.top.bottom.equalTo(contentView)
             make.right.equalTo(contentView).offset(-10)
         }
@@ -394,7 +394,7 @@ class GroupMemberCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(memView)
-        memView.snp_makeConstraints { (make) in
+        memView.snp.makeConstraints { (make) in
             make.left.right.equalTo(contentView)
             make.top.equalTo(contentView).offset(10)
             make.bottom.equalTo(contentView).offset(-10)
@@ -402,7 +402,7 @@ class GroupMemberCell: BaseTableCell {
         
         let line = LineView.init(frame: CGRect.zero)
         contentView.addSubview(line)
-        line.snp_makeConstraints { (make) in
+        line.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(14)
             make.bottom.right.equalTo(contentView)
             make.height.equalTo(0.5)
@@ -433,14 +433,14 @@ class GroupPortraitCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
+        titleLa.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(14)
             make.top.bottom.equalTo(contentView)
-            make.width.equalTo(titleLa.snp_height)
+            make.width.equalTo(titleLa.snp.height)
         }
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.centerY.right.equalTo(contentView)
             make.size.equalTo(CGSize(width: 38, height: 38))
         }
@@ -464,7 +464,7 @@ class GroupAnnouncementCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         contentView.addSubview(textV)
-        textV.snp_makeConstraints { (make) in
+        textV.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 10, left: 14, bottom: 10, right: 12.5))
         }
     }

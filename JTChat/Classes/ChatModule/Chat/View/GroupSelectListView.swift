@@ -150,29 +150,29 @@ class GroupSelectListCell: BaseTableCell {
         backgroundColor = kIsFlagShip ? HEX_VIEWBACKCOLOR : HEX_FFF
         
         contentView.addSubview(seleBtn)
-        seleBtn.snp_makeConstraints { (make) in
+        seleBtn.snp.makeConstraints { (make) in
             make.left.top.bottom.equalTo(contentView)
             make.width.equalTo(50)
         }
         
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
-            make.left.equalTo(seleBtn.snp_right)
+        portraitV.snp.makeConstraints { (make) in
+            make.left.equalTo(seleBtn.snp.right)
             make.top.equalTo(contentView).offset(13)
             make.bottom.equalTo(contentView).offset(-13)
-            make.width.equalTo(portraitV.snp_height)
+            make.width.equalTo(portraitV.snp.height)
         }
         
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(20)
+        titleLa.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(20)
             make.centerY.equalTo(portraitV)
             make.right.equalTo(contentView).offset(-12)
         }
         
         let line = LineView.init(frame: CGRect.zero)
         contentView.addSubview(line)
-        line.snp_makeConstraints { (make) in
+        line.snp.makeConstraints { (make) in
             make.left.right.equalTo(titleLa)
             make.bottom.equalTo(contentView)
             make.height.equalTo(0.5)

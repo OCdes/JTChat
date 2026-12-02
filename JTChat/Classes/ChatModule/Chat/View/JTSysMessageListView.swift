@@ -133,12 +133,12 @@ class JTSysMessageItemCell: BaseTableCell {
         bgv.layer.cornerRadius = 4
         bgv.layer.masksToBounds = true
         contentView.addSubview(bgv)
-        bgv.snp_makeConstraints { (make) in
+        bgv.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16))
         }
         
         bgv.addSubview(titlelLa)
-        titlelLa.snp_makeConstraints { (make) in
+        titlelLa.snp.makeConstraints { (make) in
             make.left.equalTo(bgv).offset(10)
             make.top.equalTo(bgv).offset(12.5)
             make.right.equalTo(bgv).offset(-10)
@@ -146,23 +146,23 @@ class JTSysMessageItemCell: BaseTableCell {
         }
         
         bgv.addSubview(timeLa)
-        timeLa.snp_makeConstraints { (make) in
+        timeLa.snp.makeConstraints { (make) in
             make.left.right.equalTo(titlelLa)
-            make.top.equalTo(titlelLa.snp_bottom).offset(5)
+            make.top.equalTo(titlelLa.snp.bottom).offset(5)
             make.height.equalTo(21)
         }
         
         bgv.addSubview(contentLa)
-        contentLa.snp_makeConstraints { (make) in
+        contentLa.snp.makeConstraints { (make) in
             make.left.right.equalTo(titlelLa)
-            make.top.equalTo(timeLa.snp_bottom)
+            make.top.equalTo(timeLa.snp.bottom)
             make.height.equalTo(71)
         }
         
         let line = LineView.init(frame: CGRect.zero)
         bgv.addSubview(line)
-        line.snp_makeConstraints { (make) in
-            make.top.equalTo(contentLa.snp_bottom).offset(5)
+        line.snp.makeConstraints { (make) in
+            make.top.equalTo(contentLa.snp.bottom).offset(5)
             make.left.right.equalTo(titlelLa)
             make.height.equalTo(0.5)
         }
@@ -172,16 +172,16 @@ class JTSysMessageItemCell: BaseTableCell {
         checkLa.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         checkLa.text = "查看详情"
         bgv.addSubview(checkLa)
-        checkLa.snp_makeConstraints { (make) in
+        checkLa.snp.makeConstraints { (make) in
             make.left.equalTo(titlelLa)
-            make.top.equalTo(line.snp_bottom)
+            make.top.equalTo(line.snp.bottom)
             make.size.equalTo(CGSize(width: 65, height: 35))
         }
         
         let arrow = UIImageView()
         arrow.image = JTBundleTool.getBundleImg(with: "trArrow")
         bgv.addSubview(arrow)
-        arrow.snp_makeConstraints { (make) in
+        arrow.snp.makeConstraints { (make) in
             make.right.equalTo(titlelLa)
             make.centerY.equalTo(checkLa)
             make.size.equalTo(CGSize(width: 5.5, height: 10))

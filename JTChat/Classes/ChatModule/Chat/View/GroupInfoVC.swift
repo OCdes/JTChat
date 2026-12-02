@@ -17,7 +17,7 @@ class GroupInfoVC: BaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { (make) in
+        self.tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         viewModel.navigationVC = self.navigationController

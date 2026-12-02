@@ -17,7 +17,7 @@ class AddFriendApplyVC: BaseViewController {
         super.viewDidLoad()
         self.title = "申请列表"
         self.view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { (make) in
+        self.tableView.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         _ = self.tableView.jt_addRefreshHeader { [weak self]() in

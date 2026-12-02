@@ -104,12 +104,12 @@ class BottomInputView: UIView {
         backgroundColor = kIsFlagShip ? HEX_COLOR(hexStr: "#262a32") : HEX_COLOR(hexStr: "#F5F5F5")
         
         addSubview(toolV)
-        toolV.snp_makeConstraints { (make) in
+        toolV.snp.makeConstraints { (make) in
             make.edges.equalTo(UIEdgeInsets(top: 0, left: 0, bottom: self.bottomOffset, right: 0))
         }
         
         toolV.addSubview(self.textV)
-        self.textV.snp_makeConstraints { (make) in
+        self.textV.snp.makeConstraints { (make) in
             make.left.equalTo(toolV).offset(47.5)
             make.bottom.equalTo(toolV).offset(-16)
             make.right.equalTo(toolV).offset(-87.5)
@@ -118,27 +118,27 @@ class BottomInputView: UIView {
         }
         
         toolV.addSubview(self.typeBtn)
-        self.typeBtn.snp_makeConstraints { (make) in
-            make.right.equalTo(textV.snp_left).offset(-10)
+        self.typeBtn.snp.makeConstraints { (make) in
+            make.right.equalTo(textV.snp.left).offset(-10)
             make.centerY.equalTo(textV)
             make.size.equalTo(CGSize(width: 30, height: 30))
         }
         
         toolV.addSubview(self.emojBtn)
-        self.emojBtn.snp_makeConstraints { (make) in
-            make.left.equalTo(textV.snp_right).offset(10)
+        self.emojBtn.snp.makeConstraints { (make) in
+            make.left.equalTo(textV.snp.right).offset(10)
             make.size.centerY.equalTo(self.typeBtn)
         }
         
         toolV.addSubview(self.moreBtn)
-        self.moreBtn.snp_makeConstraints { (make) in
-            make.left.equalTo(emojBtn.snp_right).offset(10)
+        self.moreBtn.snp.makeConstraints { (make) in
+            make.left.equalTo(emojBtn.snp.right).offset(10)
             make.size.centerY.equalTo(self.emojBtn)
         }
         
         
         toolV.addSubview(self.voiceBtn)
-        self.voiceBtn.snp_makeConstraints { (make) in
+        self.voiceBtn.snp.makeConstraints { (make) in
             make.left.right.top.bottom.equalTo(self.textV)
         }
         
@@ -258,8 +258,8 @@ class BottomInputView: UIView {
             let line = UIView()
             line.backgroundColor = HEX_COLOR(hexStr: "#11121b")
             toolV.addSubview(line)
-            line.snp_makeConstraints { make in
-                make.top.equalTo(self.textV.snp_bottom).offset(15)
+            line.snp.makeConstraints { make in
+                make.top.equalTo(self.textV.snp.bottom).offset(15)
                 make.left.right.equalTo(self)
                 make.height.equalTo(0.5)
             }

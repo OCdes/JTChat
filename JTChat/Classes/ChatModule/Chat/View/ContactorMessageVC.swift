@@ -25,7 +25,7 @@ open class ContactorMessageVC: BaseViewController {
         self.viewModel.navigationVC = self.navigationController
         setNav()
         self.view.addSubview(self.scrollView)
-        self.scrollView.snp_makeConstraints { make in
+        self.scrollView.snp.makeConstraints { make in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         
@@ -37,7 +37,7 @@ open class ContactorMessageVC: BaseViewController {
     }
     
     override func setNav() {
-        super.setNav()
+        
         let addBtn = UIButton.init(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
         addBtn.setImage(JTBundleTool.getBundleImg(with:"addCircle"), for: .normal)
         let _ = addBtn.rx.controlEvent(.touchUpInside).subscribe(onNext: { [weak self](a) in
@@ -126,5 +126,6 @@ open class ContactorMessageVC: BaseViewController {
         
         let addItem = UIBarButtonItem.init(customView: addBtn)
         navigationItem.setRightBarButton(addItem, animated: true)
+        super.setNav()
     }
 }

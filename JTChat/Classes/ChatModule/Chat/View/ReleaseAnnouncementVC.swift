@@ -41,7 +41,7 @@ class ReleaseAnnouncementVC: BaseViewController {
         super.viewDidLoad()
         self.title = "发布群公告"
         view.addSubview(self.textV)
-        self.textV.snp_makeConstraints { (make) in
+        self.textV.snp.makeConstraints { (make) in
             make.left.equalTo(view).offset(12)
             make.right.equalTo(view).offset(-12)
             make.top.equalTo(view).offset(100)
@@ -49,8 +49,8 @@ class ReleaseAnnouncementVC: BaseViewController {
         }
         
         view.addSubview(self.submitBtn)
-        self.submitBtn.snp_makeConstraints { (make) in
-            make.top.equalTo(self.textV.snp_bottom).offset(40)
+        self.submitBtn.snp.makeConstraints { (make) in
+            make.top.equalTo(self.textV.snp.bottom).offset(40)
             make.centerX.equalTo(self.textV)
             make.size.equalTo(CGSize(width: 120, height: 50))
         }

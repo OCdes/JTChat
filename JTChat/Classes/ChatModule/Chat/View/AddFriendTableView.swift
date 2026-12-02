@@ -187,48 +187,48 @@ class AddFriendAppyCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 //        backgroundColor = HEX_FFF
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(11.5)
             make.top.equalTo(contentView).offset(13)
             make.bottom.equalTo(contentView).offset(-13)
-            make.width.equalTo(portraitV.snp_height)
+            make.width.equalTo(portraitV.snp.height)
         }
         
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(20)
+        titleLa.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(20)
             make.top.equalTo(portraitV)
             make.right.equalTo(contentView).offset(-100)
         }
         
         contentView.addSubview(remarkLa)
-        remarkLa.snp_makeConstraints { (make) in
-            make.top.equalTo(portraitV.snp_centerY)
+        remarkLa.snp.makeConstraints { (make) in
+            make.top.equalTo(portraitV.snp.centerY)
             make.left.right.equalTo(titleLa)
         }
         
         contentView.addSubview(statusLa)
-        statusLa.snp_makeConstraints { (make) in
+        statusLa.snp.makeConstraints { (make) in
             make.top.right.bottom.equalTo(contentView)
             make.width.equalTo(100)
         }
         
         contentView.addSubview(self.agreeBtn)
-        self.agreeBtn.snp_makeConstraints { (make) in
+        self.agreeBtn.snp.makeConstraints { (make) in
             make.top.bottom.equalTo(contentView)
             make.right.equalTo(contentView).offset(-20)
             make.width.equalTo(40)
         }
         
         contentView.addSubview(self.disagreeBtn)
-        self.disagreeBtn.snp_makeConstraints { (make) in
-            make.right.equalTo(self.agreeBtn.snp_left)
+        self.disagreeBtn.snp.makeConstraints { (make) in
+            make.right.equalTo(self.agreeBtn.snp.left)
             make.top.size.equalTo(self.agreeBtn)
         }
         
         let line = LineView.init(frame: CGRect.zero)
         contentView.addSubview(line)
-        line.snp_makeConstraints { (make) in
+        line.snp.makeConstraints { (make) in
             make.left.right.equalTo(titleLa)
             make.bottom.equalTo(contentView)
             make.height.equalTo(0.5)
@@ -274,29 +274,29 @@ class MyApplyNoteCell: BaseTableCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 //        backgroundColor = HEX_FFF
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(11.5)
             make.top.equalTo(contentView).offset(13)
             make.bottom.equalTo(contentView).offset(-13)
-            make.width.equalTo(portraitV.snp_height)
+            make.width.equalTo(portraitV.snp.height)
         }
         
         contentView.addSubview(titleLa)
-        titleLa.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(20)
+        titleLa.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(20)
             make.top.bottom.equalTo(portraitV)
             make.right.equalTo(contentView).offset(-100)
         }
         
         contentView.addSubview(statusLa)
-        statusLa.snp_makeConstraints { (make) in
+        statusLa.snp.makeConstraints { (make) in
             make.top.right.bottom.equalTo(contentView)
             make.width.equalTo(100)
         }
         
         let line = LineView.init(frame: CGRect.zero)
         contentView.addSubview(line)
-        line.snp_makeConstraints { (make) in
+        line.snp.makeConstraints { (make) in
             make.left.right.equalTo(titleLa)
             make.bottom.equalTo(contentView)
             make.height.equalTo(0.5)

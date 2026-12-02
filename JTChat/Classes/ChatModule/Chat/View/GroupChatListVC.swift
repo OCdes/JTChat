@@ -17,7 +17,7 @@ class GroupChatListVC: BaseViewController {
         super.viewDidLoad()
         self.viewModel.navigationVC = self.navigationController
         self.view.addSubview(self.tableView)
-        self.tableView.snp_makeConstraints { make in
+        self.tableView.snp.makeConstraints { make in
             make.edges.equalTo(UIEdgeInsets.zero)
         }
         

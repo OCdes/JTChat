@@ -244,21 +244,21 @@ class MessageListCell: BaseTableCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         contentView.addSubview(portraitV)
-        portraitV.snp_makeConstraints { (make) in
+        portraitV.snp.makeConstraints { (make) in
             make.left.equalTo(contentView).offset(12)
             make.centerY.equalTo(contentView)
             make.size.equalTo(CGSize(width: 56, height: 56))
         }
         
         contentView.addSubview(miniRedDot)
-        miniRedDot.snp_makeConstraints { (make) in
-            make.centerX.equalTo(portraitV.snp_right).offset(-10)
-            make.centerY.equalTo(portraitV.snp_top).offset(8)
+        miniRedDot.snp.makeConstraints { (make) in
+            make.centerX.equalTo(portraitV.snp.right).offset(-10)
+            make.centerY.equalTo(portraitV.snp.top).offset(8)
             make.size.equalTo(CGSize(width: 5, height: 5))
         }
         
         contentView.addSubview(redDot)
-        redDot.snp_makeConstraints { (make) in
+        redDot.snp.makeConstraints { (make) in
             make.center.equalTo(miniRedDot)
             make.height.equalTo(16)
             make.width.lessThanOrEqualTo(35)
@@ -266,37 +266,37 @@ class MessageListCell: BaseTableCell {
         }
         
         contentView.addSubview(nameLa)
-        nameLa.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right).offset(9)
-            make.bottom.equalTo(portraitV.snp_centerY)
+        nameLa.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right).offset(9)
+            make.bottom.equalTo(portraitV.snp.centerY)
             make.right.equalTo(contentView).offset(-142)
             make.height.equalTo(22)
         }
         
         contentView.addSubview(dateLa)
-        dateLa.snp_makeConstraints { (make) in
+        dateLa.snp.makeConstraints { (make) in
             make.right.equalTo(contentView).offset(-12)
             make.centerY.height.equalTo(nameLa)
-            make.left.equalTo(nameLa.snp_right).offset(10)
+            make.left.equalTo(nameLa.snp.right).offset(10)
             
         }
         
         contentView.addSubview(self.atRemarkLa)
-        self.atRemarkLa.snp_makeConstraints { (make) in
-            make.top.equalTo(nameLa.snp_bottom)
+        self.atRemarkLa.snp.makeConstraints { (make) in
+            make.top.equalTo(nameLa.snp.bottom)
             make.height.left.equalTo(nameLa)
         }
         
         contentView.addSubview(messageLa)
-        messageLa.snp_makeConstraints { (make) in
-            make.top.equalTo(nameLa.snp_bottom)
-            make.left.equalTo(atRemarkLa.snp_right)
+        messageLa.snp.makeConstraints { (make) in
+            make.top.equalTo(nameLa.snp.bottom)
+            make.left.equalTo(atRemarkLa.snp.right)
             make.height.right.equalTo(self.nameLa)
         }
         
         contentView.addSubview(line)
-        line.snp_makeConstraints { (make) in
-            make.left.equalTo(portraitV.snp_right)
+        line.snp.makeConstraints { (make) in
+            make.left.equalTo(portraitV.snp.right)
             make.right.equalTo(dateLa)
             make.bottom.equalTo(contentView)
             make.height.equalTo(0.5)

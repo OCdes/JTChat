@@ -129,7 +129,7 @@ class GroupMemCell: ContactersTableCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         contentView.addSubview(markLa)
-        markLa.snp_makeConstraints { (make) in
+        markLa.snp.makeConstraints { (make) in
             make.right.equalTo(contentView).offset(-10)
             make.top.bottom.equalTo(contentView)
             make.width.equalTo(25)
